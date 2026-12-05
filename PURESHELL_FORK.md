@@ -25,6 +25,11 @@ The `pureshell` branch has these changes on top of `v4.0.0`; nothing else.
    Dart SDKs (so `flutter pub get` and the tests could not run). Packages that
    depend on xterm are not affected.
    Files: `pubspec.yaml`, `analysis_options.yaml`.
+5. **Emoji added after Unicode 11 are two cells wide.** The width table
+   stopped at Unicode 11, so emoji such as U+1FA99 (coin) counted as one cell
+   while other terminals draw two, which shifted the rest of the line left.
+   The wide ranges now cover the emoji of Unicode 12-16.
+   File: `lib/src/utils/unicode_v11.dart`. Test: `test/src/utils/unicode_wide_test.dart`.
 
 Tests: `test/src/ui/bold_bright_test.dart` (1, 2, and 3 with `boldIsBright`),
 `test/src/core/escape/sgr_intensity_test.dart` (3).
